@@ -1,0 +1,403 @@
+{
+  "summary": {
+    "total": {
+      "sales": 1837292.05,
+      "profit": 227375.43,
+      "rows": 6000,
+      "margin_pct": 12.38,
+      "orders": 3000
+    },
+    "category": {
+      "Furniture": {
+        "sales": 680335.38,
+        "profit": 85897.33,
+        "rows": 2036,
+        "margin_pct": 12.63
+      },
+      "Office Supplies": {
+        "sales": 198405.72,
+        "profit": 24368.36,
+        "rows": 1925,
+        "margin_pct": 12.28
+      },
+      "Technology": {
+        "sales": 958550.95,
+        "profit": 117109.74,
+        "rows": 2039,
+        "margin_pct": 12.22
+      }
+    },
+    "region": {
+      "Central": {
+        "sales": 457938.8,
+        "profit": 53052.05,
+        "rows": 1492,
+        "margin_pct": 11.58
+      },
+      "East": {
+        "sales": 461834.08,
+        "profit": 57922.58,
+        "rows": 1504,
+        "margin_pct": 12.54
+      },
+      "South": {
+        "sales": 475146.7,
+        "profit": 60911.84,
+        "rows": 1542,
+        "margin_pct": 12.82
+      },
+      "West": {
+        "sales": 442372.47,
+        "profit": 55488.96,
+        "rows": 1462,
+        "margin_pct": 12.54
+      }
+    },
+    "segment": {
+      "Consumer": {
+        "sales": 610928.37,
+        "profit": 77246.29,
+        "rows": 1950,
+        "margin_pct": 12.64
+      },
+      "Corporate": {
+        "sales": 607884.7,
+        "profit": 70149.99,
+        "rows": 2015,
+        "margin_pct": 11.54
+      },
+      "Home Office": {
+        "sales": 618478.98,
+        "profit": 79979.15,
+        "rows": 2035,
+        "margin_pct": 12.93
+      }
+    },
+    "month": {
+      "2021-01": {
+        "sales": 41078.59,
+        "profit": 4542.49,
+        "rows": 132,
+        "margin_pct": 11.06
+      },
+      "2021-02": {
+        "sales": 37581.01,
+        "profit": 4831.43,
+        "rows": 120,
+        "margin_pct": 12.86
+      },
+      "2021-03": {
+        "sales": 49120.82,
+        "profit": 7638.64,
+        "rows": 144,
+        "margin_pct": 15.55
+      },
+      "2021-04": {
+        "sales": 40649.65,
+        "profit": 4867.4,
+        "rows": 115,
+        "margin_pct": 11.97
+      },
+      "2021-05": {
+        "sales": 35522.17,
+        "profit": 5157.14,
+        "rows": 119,
+        "margin_pct": 14.52
+      },
+      "2021-06": {
+        "sales": 43735.01,
+        "profit": 5665.29,
+        "rows": 117,
+        "margin_pct": 12.95
+      },
+      "2021-07": {
+        "sales": 33345.25,
+        "profit": 4727.02,
+        "rows": 129,
+        "margin_pct": 14.18
+      },
+      "2021-08": {
+        "sales": 42991.35,
+        "profit": 4670.71,
+        "rows": 136,
+        "margin_pct": 10.86
+      },
+      "2021-09": {
+        "sales": 42555.13,
+        "profit": 5148.4,
+        "rows": 145,
+        "margin_pct": 12.1
+      },
+      "2021-10": {
+        "sales": 29034.58,
+        "profit": 3788.33,
+        "rows": 111,
+        "margin_pct": 13.05
+      },
+      "2021-11": {
+        "sales": 36156.78,
+        "profit": 5285.23,
+        "rows": 123,
+        "margin_pct": 14.62
+      },
+      "2021-12": {
+        "sales": 39679.74,
+        "profit": 5371.09,
+        "rows": 113,
+        "margin_pct": 13.54
+      },
+      "2022-01": {
+        "sales": 46441.68,
+        "profit": 6299.99,
+        "rows": 135,
+        "margin_pct": 13.57
+      },
+      "2022-02": {
+        "sales": 36980.75,
+        "profit": 4469.22,
+        "rows": 115,
+        "margin_pct": 12.09
+      },
+      "2022-03": {
+        "sales": 43619.48,
+        "profit": 5603.88,
+        "rows": 125,
+        "margin_pct": 12.85
+      },
+      "2022-04": {
+        "sales": 36778.57,
+        "profit": 4965.49,
+        "rows": 144,
+        "margin_pct": 13.5
+      },
+      "2022-05": {
+        "sales": 36358.17,
+        "profit": 4552.32,
+        "rows": 118,
+        "margin_pct": 12.52
+      },
+      "2022-06": {
+        "sales": 36312.94,
+        "profit": 5091.33,
+        "rows": 109,
+        "margin_pct": 14.02
+      },
+      "2022-07": {
+        "sales": 37199.7,
+        "profit": 3795.39,
+        "rows": 123,
+        "margin_pct": 10.2
+      },
+      "2022-08": {
+        "sales": 37021.42,
+        "profit": 4027.21,
+        "rows": 117,
+        "margin_pct": 10.88
+      },
+      "2022-09": {
+        "sales": 35392.18,
+        "profit": 3265.3,
+        "rows": 111,
+        "margin_pct": 9.23
+      },
+      "2022-10": {
+        "sales": 40254.72,
+        "profit": 5008.22,
+        "rows": 132,
+        "margin_pct": 12.44
+      },
+      "2022-11": {
+        "sales": 39827.02,
+        "profit": 4541.33,
+        "rows": 126,
+        "margin_pct": 11.4
+      },
+      "2022-12": {
+        "sales": 27537.55,
+        "profit": 3500.44,
+        "rows": 115,
+        "margin_pct": 12.71
+      },
+      "2023-01": {
+        "sales": 36879.47,
+        "profit": 5190.62,
+        "rows": 107,
+        "margin_pct": 14.07
+      },
+      "2023-02": {
+        "sales": 40503.42,
+        "profit": 4908.0,
+        "rows": 130,
+        "margin_pct": 12.12
+      },
+      "2023-03": {
+        "sales": 47390.07,
+        "profit": 6135.08,
+        "rows": 141,
+        "margin_pct": 12.95
+      },
+      "2023-04": {
+        "sales": 37731.52,
+        "profit": 5898.94,
+        "rows": 129,
+        "margin_pct": 15.63
+      },
+      "2023-05": {
+        "sales": 34438.43,
+        "profit": 4567.37,
+        "rows": 121,
+        "margin_pct": 13.26
+      },
+      "2023-06": {
+        "sales": 43746.42,
+        "profit": 5212.37,
+        "rows": 141,
+        "margin_pct": 11.91
+      },
+      "2023-07": {
+        "sales": 34600.07,
+        "profit": 3397.53,
+        "rows": 120,
+        "margin_pct": 9.82
+      },
+      "2023-08": {
+        "sales": 32686.43,
+        "profit": 3271.53,
+        "rows": 114,
+        "margin_pct": 10.01
+      },
+      "2023-09": {
+        "sales": 35057.71,
+        "profit": 3290.73,
+        "rows": 119,
+        "margin_pct": 9.39
+      },
+      "2023-10": {
+        "sales": 47347.84,
+        "profit": 6551.38,
+        "rows": 148,
+        "margin_pct": 13.84
+      },
+      "2023-11": {
+        "sales": 38106.38,
+        "profit": 5321.91,
+        "rows": 120,
+        "margin_pct": 13.97
+      },
+      "2023-12": {
+        "sales": 31697.1,
+        "profit": 3899.39,
+        "rows": 117,
+        "margin_pct": 12.3
+      },
+      "2024-01": {
+        "sales": 39428.18,
+        "profit": 4620.47,
+        "rows": 140,
+        "margin_pct": 11.72
+      },
+      "2024-02": {
+        "sales": 40710.75,
+        "profit": 5569.99,
+        "rows": 122,
+        "margin_pct": 13.68
+      },
+      "2024-03": {
+        "sales": 39694.32,
+        "profit": 5042.8,
+        "rows": 127,
+        "margin_pct": 12.7
+      },
+      "2024-04": {
+        "sales": 43774.69,
+        "profit": 5660.39,
+        "rows": 136,
+        "margin_pct": 12.93
+      },
+      "2024-05": {
+        "sales": 41244.44,
+        "profit": 5896.93,
+        "rows": 137,
+        "margin_pct": 14.3
+      },
+      "2024-06": {
+        "sales": 34814.96,
+        "profit": 4348.75,
+        "rows": 127,
+        "margin_pct": 12.49
+      },
+      "2024-07": {
+        "sales": 36423.38,
+        "profit": 2672.65,
+        "rows": 122,
+        "margin_pct": 7.34
+      },
+      "2024-08": {
+        "sales": 35951.99,
+        "profit": 3382.45,
+        "rows": 125,
+        "margin_pct": 9.41
+      },
+      "2024-09": {
+        "sales": 31421.27,
+        "profit": 3443.32,
+        "rows": 110,
+        "margin_pct": 10.96
+      },
+      "2024-10": {
+        "sales": 33024.22,
+        "profit": 4070.26,
+        "rows": 114,
+        "margin_pct": 12.33
+      },
+      "2024-11": {
+        "sales": 39741.59,
+        "profit": 4760.22,
+        "rows": 141,
+        "margin_pct": 11.98
+      },
+      "2024-12": {
+        "sales": 35703.14,
+        "profit": 3449.06,
+        "rows": 118,
+        "margin_pct": 9.66
+      }
+    },
+    "discount_band": {
+      "20% or more": {
+        "sales": 452742.64,
+        "profit": -18901.4,
+        "rows": 1696,
+        "margin_pct": -4.17
+      },
+      "Below 20%": {
+        "sales": 1384549.41,
+        "profit": 246276.83,
+        "rows": 4304,
+        "margin_pct": 17.79
+      }
+    }
+  },
+  "insights": [
+    {
+      "title": "Leading category",
+      "evidence": "Technology generated 958,550.95 in sales.",
+      "action": "Review demand and stock availability before increasing investment."
+    },
+    {
+      "title": "Lowest regional profit",
+      "evidence": "Central recorded 53,052.05 profit on 457,938.80 sales.",
+      "action": "Inspect product mix and costs in this region to identify opportunities."
+    },
+    {
+      "title": "Discount and margin",
+      "evidence": "Margin is -4.17% for discounts of 20% or more and 17.79% below 20%.",
+      "action": "Review high-discount orders by product and region before changing discount policy. The comparison does not establish causation."
+    },
+    {
+      "title": "Peak sales month",
+      "evidence": "2021-03 had 49,120.82 in sales.",
+      "action": "Check whether the peak reflects recurring seasonal demand or a one-off event."
+    }
+  ]
+}

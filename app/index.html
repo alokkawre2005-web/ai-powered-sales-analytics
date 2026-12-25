@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales Predictor</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f2f5fa; color: #17243b; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 850px; margin: 48px auto; padding: 0 20px; }
+    .eyebrow { color: #315e9e; font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 6px 0; font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; }
+    .intro, .hint { color: #52627a; }
+    .card { margin-top: 24px; padding: 28px; background: white; border: 1px solid #dce4ef; border-radius: 16px; box-shadow: 0 8px 24px #213c6510; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    label { display: grid; gap: 6px; font-weight: 600; }
+    input, select, button { font: inherit; border-radius: 8px; }
+    input, select { width: 100%; padding: 10px 12px; color: #17243b; border: 1px solid #b9c7da; background: white; }
+    input:focus, select:focus, button:focus-visible { outline: 3px solid #8ab4f8; outline-offset: 2px; }
+    button { margin-top: 24px; padding: 11px 22px; border: 0; background: #245aab; color: white; font-weight: 700; cursor: pointer; }
+    button.secondary { margin-left: 8px; background: #e5edf9; color: #204775; }
+    button:disabled { opacity: .6; cursor: wait; }
+    #result { margin-top: 22px; border-radius: 10px; background: #eaf3ff; padding: 16px; }
+    #amount { display: block; font-size: 2rem; font-weight: 750; }
+    #error { color: #a52222; margin-top: 14px; }
+    .hint { font-size: .9rem; margin-top: 18px; }
+    @media (max-width: 560px) { main { margin: 24px auto; } .grid { grid-template-columns: 1fr; } .card { padding: 18px; } }
+  </style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Sales analytics</div>
+  <h1>Sales Predictor</h1>
+  <a href="/insights">Explore sales insights</a>
+  <p class="intro">Enter one order line to estimate its sales amount with the trained Random Forest model.</p>
+  <section class="card" aria-label="Prediction form">
+    <form id="order-form">
+      <div class="grid">
+        <label>Order date <input id="date" type="date" required></label>
+        <label>Quantity <input id="quantity" type="number" min="1" max="10000" step="1" value="3" required></label>
+        <label>Discount (%) <input id="discount" type="number" min="0" max="100" step="0.01" value="10" required></label>
+        <label>Segment <select id="segment" required></select></label>
+        <label>Category <select id="category" required></select></label>
+        <label>Sub-category <select id="subcategory" required></select></label>
+        <label>Region <select id="region" required></select></label>
+      </div>
+      <button id="submit" type="submit" disabled>Predict Sales</button>
+      <button id="sample" class="secondary" type="button" disabled>Load sample order</button>
+    </form>
+    <div id="error" role="alert" hidden></div>
+    <div id="result" role="status" hidden>Estimated sales amount <span id="amount"></span></div>
+    <p class="hint">Estimates apply to one order line. The model learned from historical data and may be less reliable for new periods or expensive items.</p>
+  </section>
+</main>
+<script>
+  const el = id => document.getElementById(id);
+  let options;
+  function populate(id, values, preferred) {
+    const select = el(id);
+    select.replaceChildren(...values.map(value => new Option(value, value)));
+    if (values.includes(preferred)) select.value = preferred;
+  }
+  function updateSubcategories() {
+    populate('subcategory', options.categories[el('category').value], 'Machines');
+  }
+  function showError(message) {
+    el('error').textContent = message;
+    el('error').hidden = !message;
+  }
+  function loadSample() {
+    el('date').value = '2014-06-15';
+    el('quantity').value = '3';
+    el('discount').value = '10';
+    el('segment').value = 'Consumer';
+    el('region').value = 'West';
+    el('category').value = 'Technology';
+    updateSubcategories();
+    el('subcategory').value = 'Machines';
+    el('result').hidden = true;
+    showError('');
+  }
+  el('date').value = new Date().toLocaleDateString('en-CA');
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(el('date').value)) {
+    const now = new Date();
+    el('date').value = `${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}`;
+  }
+  fetch('/options').then(response => {
+    if (!response.ok) throw new Error('Could not load order options.');
+    return response.json();
+  }).then(data => {
+    options = data;
+    populate('segment', data.segments, 'Consumer');
+    populate('region', data.regions, 'West');
+    populate('category', Object.keys(data.categories), 'Technology');
+    updateSubcategories();
+    el('category').addEventListener('change', updateSubcategories);
+    el('sample').addEventListener('click', loadSample);
+    el('sample').disabled = false;
+    el('submit').disabled = false;
+  }).catch(() => showError('Could not connect to the app. Start it with py -3 app/main.py and open http://127.0.0.1:8501.'));
+  el('order-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    showError('');
+    el('result').hidden = true;
+    el('submit').disabled = true;
+    try {
+      const response = await fetch('/predict', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({
+        'Order Date': el('date').value, Quantity: Number(el('quantity').value), Discount: Number(el('discount').value) / 100,
+        Segment: el('segment').value, Category: el('category').value, 'Sub-Category': el('subcategory').value, Region: el('region').value
+      })});
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Prediction failed.');
+      el('amount').textContent = Number(data.predicted_sales).toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2});
+      el('result').hidden = false;
+    } catch (error) { showError(error.message); }
+    finally { el('submit').disabled = false; }
+  });
+</script>
+</body>
+</html>

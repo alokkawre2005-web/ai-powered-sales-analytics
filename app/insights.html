@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sales Insights</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #f2f5fa; color: #17243b; font: 16px/1.5 system-ui, sans-serif; }
+    main { max-width: 940px; margin: 40px auto; padding: 0 20px; }
+    h1 { font-size: clamp(2rem, 5vw, 3rem); margin: 8px 0; }
+    h2 { font-size: 1.25rem; margin: 0 0 8px; }
+    a { color: #245aab; }
+    .muted { color: #52627a; }
+    #cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin: 24px 0; }
+    article, section { padding: 22px; background: white; border: 1px solid #dce4ef; border-radius: 14px; }
+    article p { margin: 8px 0; }
+    button { margin-top: 12px; padding: 10px 16px; border: 0; border-radius: 8px; background: #245aab; color: white; font: inherit; cursor: pointer; }
+    button:disabled { opacity: .55; cursor: not-allowed; }
+    #explanation { white-space: pre-wrap; }
+    #error { color: #a52222; }
+  </style>
+</head>
+<body>
+<main>
+  <a href="/">Sales predictor</a>
+  <h1>Sales Insights</h1>
+  <p class="muted">Evidence and suggested actions calculated from the cleaned sales dataset.</p>
+  <div id="cards" aria-live="polite">Loading insights…</div>
+  <section id="ai-section">
+    <h2>AI explanation</h2>
+    <button id="check" type="button">Check API connection</button>
+    <p id="check-result" role="status"></p>
+    <p class="muted">Optional. Sends the aggregate observations and recommendations to OpenAI. API usage may cost money. No individual order rows are sent.</p>
+    <label><input id="consent" type="checkbox"> I agree to send these insights to OpenAI.</label><br>
+    <button id="ask" disabled>Generate explanation</button>
+    <p id="error" role="alert" hidden></p>
+    <div id="explanation" role="status"></div>
+  </section>
+</main>
+<script>
+  const cards = document.getElementById('cards');
+  const consent = document.getElementById('consent');
+  const ask = document.getElementById('ask');
+  const error = document.getElementById('error');
+  const explanation = document.getElementById('explanation');
+  const check = document.getElementById('check');
+  const checkResult = document.getElementById('check-result');
+  check.addEventListener('click', async () => {
+    check.disabled = true; checkResult.textContent = 'Checking…';
+    try {
+      const r = await fetch('/insights/check', {method:'POST', headers:{'Content-Type':'application/json'}, body:'{}'});
+      const data = await r.json(); checkResult.textContent = data.message || data.error || 'Check failed.';
+    } catch (e) { checkResult.textContent = 'Could not reach the local app.'; }
+    finally { check.disabled = false; }
+  });
+  function showError(message) { error.textContent = message; error.hidden = !message; }
+  fetch('/insights/data').then(r => {
+    if (!r.ok) throw new Error('Could not load insights.');
+    return r.json();
+  }).then(data => {
+    if (data.ai_available === false) document.getElementById('ai-section').hidden = true;
+    cards.replaceChildren();
+    for (const item of data.insights) {
+      const card = document.createElement('article');
+      const title = document.createElement('h2'); title.textContent = item.title;
+      const evidence = document.createElement('p'); evidence.textContent = item.evidence;
+      const action = document.createElement('p'); action.textContent = 'Suggested action: ' + item.action;
+      card.append(title, evidence, action); cards.append(card);
+    }
+  }).catch(e => { cards.textContent = e.message; });
+  consent.addEventListener('change', () => { ask.disabled = !consent.checked; });
+  ask.addEventListener('click', async () => {
+    if (!consent.checked) return;
+    ask.disabled = true; consent.disabled = true; showError(''); explanation.textContent = 'Generating…';
+    try {
+      const r = await fetch('/insights/ai', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({consent:true})});
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error || 'AI request failed.');
+      explanation.textContent = data.explanation;
+    } catch (e) { explanation.textContent = ''; showError(e.message); }
+    finally { consent.disabled = false; ask.disabled = !consent.checked; }
+  });
+</script>
+</body>
+</html>

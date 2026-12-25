@@ -1,0 +1,26 @@
+# Credentials and local settings
+.env
+.env.*
+*.pem
+*.key
+**/.pbi/
+.vscode/
+
+# Python and notebook caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Private source data, notebook outputs and local Power BI files
+data/raw/
+data/processed/
+notebooks/
+powerbi/Sales_Dashboard.pbix
+powerbi/Sales_Dashboard.pbip
+powerbi/Sales_Dashboard.SemanticModel/
+SQL/*.session.sql
+SQL/*-MySQL.session.sql
+release/

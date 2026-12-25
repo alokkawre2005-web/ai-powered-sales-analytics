@@ -1,0 +1,30 @@
+{
+  "segments": [
+    "Consumer",
+    "Corporate",
+    "Home Office"
+  ],
+  "regions": [
+    "East",
+    "West",
+    "Central",
+    "South"
+  ],
+  "categories": {
+    "Technology": [
+      "Machines",
+      "Phones",
+      "Accessories"
+    ],
+    "Furniture": [
+      "Chairs",
+      "Tables",
+      "Storage"
+    ],
+    "Office Supplies": [
+      "Paper",
+      "Binders",
+      "Supplies"
+    ]
+  }
+}
