@@ -4,6 +4,8 @@ Explore a sales analytics portfolio project with Python, SQL, machine learning, 
 
 ## Public demo
 
+**[Open the interactive Sales Analytics demo](https://alokkawre2005-web.github.io/ai-powered-sales-analytics/)**
+
 The included model, findings and website use **synthetic data generated for this demo**. The original order-level dataset and original trained model are not included. The static website runs predictions in the browser using the synthetic Random Forest. It does not call an AI API.
 
 ## Run the Python app
